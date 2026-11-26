@@ -355,8 +355,27 @@ public class Grafo {
      * @return una Lista con los nombres de los vértices en el orden en que fueron visitados.
      */
     public Lista<String> recorridoBFS(String origen) {
-        // TODO: completar este método
-        return new Lista<>();
+        if (indiceDe(origen) == -1) {
+            return new Lista<String>();
+        }
+        Lista<String> resultado = new Lista<String>();
+        boolean[] marcados = new boolean[vertices.tamano()];
+        Cola<Integer> miCola = new Cola<Integer>();
+        marcados[indiceDe(origen)] = true;
+        miCola.encolar(indiceDe(origen));
+
+
+        while (!miCola.estaVacia()){
+            int index = miCola.desencolar();
+            resultado.agregar(vertices.obtener(index).getNombre());
+            for(int i =0;i<vertices.tamano();i++){
+                if(distancias[index][i] != SIN_CONEXION && marcados[i] == false){
+                    marcados[i]=true;
+                    miCola.encolar(i);
+                }
+            }
+        }
+        return resultado;
     }
 
     // ----------------------------------------------------------------
