@@ -1,3 +1,22 @@
+/****************************************************************************
+ * Palabra de honor:
+ * - No he discutido ni mostrado el código de mi programa con alguien que no sea mi
+ *   compañero de CIPA, Profesor o con el monitor asignado a este curso.
+ * - No he utilizado código obtenido de otro u otros estudiantes,
+ *   o cualquier otra fuente no autorizada, ya sea modificado o sin modificar.
+ * - Si llego a hacer uso de código de IA Generativa, debo indicar con exactitud
+ *   qué análisis del código realicé.
+ * - Si cualquier código o documentación utilizada en mi programa no es de mi autoría,
+ *   debo señalarlo claramente con una cita apropiada en los comentarios de mi programa.
+ * - No copio y pego código de IA generativa sin analizarlo.
+ *
+ * <Pedro Alfonso Meza Gonzalez – 7502420034> (integrante 1)
+ * <Ivan Dario Puerta Alvarez – 7502420022> (integrante 2)
+ * <Steven David Mestra Mendoza - 7502623003> (integrante 3)
+ * <Maria Camila Lopez Villa - > (integrante 4)
+ *
+ ****************************************************************************/
+
 /**
  * TAD Grafo ponderado no dirigido para el Sistema de Rutas de Entrega
  * Urbana.
@@ -103,7 +122,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 1: agregarVertice
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 1 - Agregar un nuevo punto (vértice) al grafo.
      *
      * Debes:
@@ -122,9 +141,24 @@ public class Grafo {
      *
      * @return true si se agregó correctamente, false si ya existía un vértice con ese nombre.
      */
+    /**
+     * este metodo agrega un vertice a la lista de vertices del grafo
+     * verificando primero el tamaño y que no haya un vertice con el mismo nombre
+     *
+     *
+     * @param nombre nombre del vertice
+     * @param x coordenada x del vertice para ser dibujado
+     * @param y cordenada y del vertice para ser dibujado
+     * @return retorna true si el vertice es creado correctamente y false si no
+     *
+     */
     public boolean agregarVertice(String nombre, int x, int y) {
-        // TODO: completar este método
-        return false;
+        if (indiceDe(nombre) != -1){
+            return false;
+        }
+        asegurarCapacidad();
+        vertices.agregar(new Vertice(nombre, x, y));
+        return true;
     }
 
     // ----------------------------------------------------------------
