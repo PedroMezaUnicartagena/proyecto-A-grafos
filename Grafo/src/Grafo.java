@@ -532,7 +532,13 @@ public class Grafo {
      *     agregarArista(...) por cada posición.
      */
     public void cargarDesdeJSON(DatosMapa datos) {
-        // TODO: completar este método
+        for (Vertice vertice: datos.vertices){
+            agregarVertice(vertice.getNombre(),vertice.getX(),vertice.getY());
+        }
+
+        for (int i=0; i<datos.aristaOrigen.length; i++) {
+            agregarArista(datos.aristaOrigen[i],datos.aristaDestino[i],datos.aristaDistancia[i]);
+        }
     }
 
     // ----------------------------------------------------------------
