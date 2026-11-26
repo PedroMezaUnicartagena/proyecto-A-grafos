@@ -289,7 +289,14 @@ public class Grafo {
      *  2) Retornar true si distancias[i][j] es distinto de SIN_CONEXION.
      */
     public boolean sonAdyacentes(String v1, String v2) {
-        // TODO: completar este método
+        int indexv1 = indiceDe(v1);
+        int indexv2 = indiceDe(v2);
+        if(indexv1 == -1 || indexv2 == -1){
+            return false;
+        }
+        if (distancias[indexv1][indexv2] != SIN_CONEXION){
+            return true;
+        }
         return false;
     }
 
