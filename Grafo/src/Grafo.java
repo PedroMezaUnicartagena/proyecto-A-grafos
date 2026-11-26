@@ -268,8 +268,14 @@ public class Grafo {
      * @return true si se eliminó correctamente, false si algún vértice no existe.
      */
     public boolean eliminarArista(String v1, String v2) {
-        // TODO: completar este método
-        return false;
+        int indexv1 = indiceDe(v1);
+        int indexv2 = indiceDe(v2);
+        if(indexv1 == -1 || indexv2 == -1){
+            return false;
+        }
+        distancias[indexv1][indexv2] = SIN_CONEXION;
+        distancias[indexv2][indexv1] = SIN_CONEXION;
+        return true;
     }
 
     // ----------------------------------------------------------------
