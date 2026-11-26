@@ -314,8 +314,20 @@ public class Grafo {
      *  3) Retornar ese conteo.
      */
     public int grado(String v) {
-        // TODO: completar este método
-        return -1;
+        int index = indiceDe(v);
+        if(index == -1){
+            return -1;
+        }
+        int contador =0;
+        for(int i=0;i<vertices.tamano();i++){
+            if (i == index){
+                continue;
+            }
+            if(distancias[index][i]!=SIN_CONEXION){
+                contador++;
+            }
+        }
+        return contador;
     }
 
     // ----------------------------------------------------------------
