@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+
 /****************************************************************************
  * Palabra de honor:
  * - No he discutido ni mostrado el código de mi programa con alguien que no sea mi
@@ -560,6 +565,17 @@ public class Grafo {
      *  5) Capturar IOException e imprimir un mensaje de error si algo falla.
      */
     public void guardarHistorialBinario() {
-        // TODO: completar este método
+        try {
+            File miCarpeta = new File("datos");
+            if (!miCarpeta.exists()) {
+                miCarpeta.mkdirs();
+            }
+            try (ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream("datos/historial_rutas.dat"))) {
+                stream.writeObject(historialConsultas);
+            }
+            System.out.println("se guardaron satisfactoriamente " + historialConsultas.tamano() + " registros") ;
+        } catch (IOException e) {
+            System.out.println("Hubo un error: " + e.getMessage());
+        }
     }
 }
