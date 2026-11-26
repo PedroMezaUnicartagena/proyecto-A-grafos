@@ -232,7 +232,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 3: agregarArista
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 3 - Registrar una calle (arista) entre dos puntos existentes.
      *
      * Debes:
@@ -244,6 +244,14 @@ public class Grafo {
      *  3) Retornar true.
      *
      * @return true si se agregó correctamente, false si algún vértice no existe.
+     */
+
+    /**
+     * Metodo que agrega una arista al grafo le da una distancia a v1 y v2
+     * @param v1 vertice 1
+     * @param v2 vertice 2
+     * @param distancia distancia entre vertices
+     * @return true si es satisfactorio false si no
      */
     public boolean agregarArista(String v1, String v2, double distancia) {
         int indexv1 = indiceDe(v1);
@@ -286,12 +294,20 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 5: sonAdyacentes
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 5 - Consultar si existe una calle directa entre dos puntos.
      *
      * Debes:
      *  1) Obtener los índices de v1 y v2; si alguno no existe, retorna false.
      *  2) Retornar true si distancias[i][j] es distinto de SIN_CONEXION.
+     */
+
+    /**
+     * Metodo qu devuelve si un vertice es adjacente con otro
+     *
+     * @param v1 vertice 1
+     * @param v2 vertice 2
+     * @return retorna true si hay una conexion directa entre v1 y v2
      */
     public boolean sonAdyacentes(String v1, String v2) {
         int indexv1 = indiceDe(v1);
@@ -308,7 +324,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 6: grado
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 6 - Calcular el grado de un vértice: cuántas calles lo conectan.
      *
      * Debes:
@@ -317,6 +333,12 @@ public class Grafo {
      *     cuántas posiciones (distintas de la propia diagonal) tienen
      *     un valor distinto de SIN_CONEXION.
      *  3) Retornar ese conteo.
+     */
+
+    /**
+     * retorna el grado de un vertice (con cuantos vertices tiene conexion)
+     * @param v vertice
+     * @return numero de vertices con los que tiene conexion o tambien llamado grado
      */
     public int grado(String v) {
         int index = indiceDe(v);
@@ -338,7 +360,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 7: recorridoBFS
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 7 - Recorrido en anchura (BFS) a partir de un punto de partida.
      *
      * Debes implementar el algoritmo tal como se describe a
@@ -358,6 +380,13 @@ public class Grafo {
      *
      * @param origen nombre del vértice de partida.
      * @return una Lista con los nombres de los vértices en el orden en que fueron visitados.
+     */
+
+    /**
+     * recorrido en anchura desde el origen utiliza una cola
+     *
+     * @param origen origen del recorrido
+     * @return retorna una lista con el resultado del recorrido
      */
     public Lista<String> recorridoBFS(String origen) {
         if (indiceDe(origen) == -1) {
@@ -386,7 +415,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 8: recorridoDFS
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 8 - Recorrido en profundidad (DFS) a partir de un punto de partida.
      *
      * Es EXACTAMENTE el mismo algoritmo del TODO 7 (recorridoBFS), con
@@ -397,6 +426,12 @@ public class Grafo {
      *
      * @param origen nombre del vértice de partida.
      * @return una Lista con los nombres de los vértices en el orden en que fueron visitados.
+     */
+
+    /**
+     * REcorrido en profundidad utiliza una pila
+     * @param origen origen del recorrido
+     * @return retorna una loista con el resultado del recorrido (al usar una estructura de datos diferente cambia el recorrido)
      */
     public Lista<String> recorridoDFS(String origen) {
         if (indiceDe(origen) == -1) {
@@ -425,7 +460,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 9: dijkstra
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 9 - Calcular la ruta de menor distancia total entre dos
      * puntos, usando el algoritmo de Dijkstra.
      *
@@ -454,6 +489,15 @@ public class Grafo {
      * @param origen nombre del vértice de partida.
      * @param destino nombre del vértice de llegada.
      * @return un ResultadoRuta con la secuencia de nombres y la distancia total, o sin ruta si no es alcanzable.
+     */
+
+    /**
+     *  Implementacion del algoritmo dijkstra busca la ruta mas corta entre un origen y un destino
+     *  se usa una pila para almacenar el resultado del recorrido desde el fin al inicio
+     *  se desapila en una cola para tener el recorrido de inicio a fin
+     * @param origen origen del recorrido
+     * @param destino destino del recorrido
+     * @return retorna el ResultadoRuta que continen la ruta, la distancia total y si hay o no ruta posible
      */
     public ResultadoRuta dijkstra(String origen, String destino) {
         int n = vertices.tamano();
@@ -524,7 +568,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 10: cargarDesdeJSON
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 10 - Poblar el grafo a partir de los datos ya leídos del
      * archivo JSON (ver LectorMapaJSON, clase ya resuelta).
      *
@@ -535,6 +579,11 @@ public class Grafo {
      *     datos.aristaDestino y datos.aristaDistancia (todos con el
      *     mismo tamaño, en el mismo orden) y llamar a
      *     agregarArista(...) por cada posición.
+     */
+
+    /**
+     *  metodo que agrega la informacion del json al sistema agregando cada uno de los vertices y aristas
+     * @param datos datos obtenidos del json
      */
     public void cargarDesdeJSON(DatosMapa datos) {
         for (Vertice vertice: datos.vertices){
@@ -549,7 +598,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 11: guardarHistorialBinario
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 11 - Persistencia (escritura binaria) del historial de
      * consultas de ruta.
      *
@@ -563,6 +612,10 @@ public class Grafo {
      *  4) Imprimir un mensaje confirmando cuántos registros se
      *     guardaron (historialConsultas.tamano()).
      *  5) Capturar IOException e imprimir un mensaje de error si algo falla.
+     */
+
+    /**
+     * Metodo que guarda el historico en un archivo binario
      */
     public void guardarHistorialBinario() {
         try {
