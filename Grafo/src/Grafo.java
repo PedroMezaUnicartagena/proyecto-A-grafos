@@ -164,7 +164,7 @@ public class Grafo {
     // ----------------------------------------------------------------
     // TODO 2: eliminarVertice
     // ----------------------------------------------------------------
-    /**
+    /*
      * TODO 2 - Eliminar un punto (vértice) del grafo, junto con todas
      * las calles que llegaban o salían de él.
      *
@@ -188,9 +188,40 @@ public class Grafo {
      *
      * @return true si se eliminó correctamente, false si el vértice no existía.
      */
+
+    /**
+     * metod para eliminar un vertice
+     *
+     * @param nombre el nombre del vertice a eliminar
+     * @return true si es satisfactorio false si no
+     */
     public boolean eliminarVertice(String nombre) {
-        // TODO: completar este método
-        return false;
+        int indice = indiceDe(nombre);
+        if (indice==-1){
+            return false;
+        }
+
+        Lista<Vertice> nuevosVertices = new Lista<Vertice>();
+        for(int i=0;i<cantidadVertices();i++){
+            if(i==indice){
+                continue;
+            }
+            nuevosVertices.agregar(vertices.obtener(i));
+        }
+        double[][] matriz = new double[capacidad][capacidad];
+        inicializarMatriz(matriz, capacidad);
+
+        for (int i=0;i<capacidad;i++){
+            for (int j=0;j<capacidad;j++){
+                if (i == indice || j == indice){
+                    continue;
+                }
+                matriz[i][j] = distancias[i][j];
+            }
+        }
+        vertices = nuevosVertices;
+        return true;
+
     }
 
     // ----------------------------------------------------------------
