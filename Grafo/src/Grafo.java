@@ -451,8 +451,69 @@ public class Grafo {
      * @return un ResultadoRuta con la secuencia de nombres y la distancia total, o sin ruta si no es alcanzable.
      */
     public ResultadoRuta dijkstra(String origen, String destino) {
-        // TODO: completar este método
-        return new ResultadoRuta(new Lista<>(), 0, false);
+        int n = vertices.tamano();
+        int inicio=indiceDe(origen);
+        int fin=indiceDe(destino);
+
+        if(inicio==-1 || fin==-1){
+            return new ResultadoRuta(new Lista<>(), 0, false);
+        }
+
+        double[] dist = new double[n];
+        boolean[] visitado = new boolean[n];
+        Integer[] predecesor = new Integer[n];
+
+        for(int i =0;i<n;i++){
+            dist[i]= Double.POSITIVE_INFINITY;
+            visitado[i]=false;
+            predecesor[i]=-1;
+        }
+        dist[inicio]=0;
+
+        for (int j=0; j<n; j++) {
+            int actual = -1;
+            double menorDist = Double.POSITIVE_INFINITY;
+            for (int i=0; i<n; i++) {
+                if (!visitado[i] && dist[i] < menorDist) {
+                    menorDist = dist[i];
+                    actual = i;
+                }
+            }
+
+            if (actual==-1) {
+                break;
+            }
+
+            visitado[actual] = true;
+
+            for (int k=0; k<n; k++) {
+                if (!visitado[k] && distancias[actual][k] != SIN_CONEXION) {
+                    double nuevaDist = dist[actual] + distancias[actual][k];
+                    if (nuevaDist < dist[k]) {
+                        dist[k] = nuevaDist;
+                        predecesor[k] = actual;
+                    }
+                }
+            }
+        }
+
+        if (dist[fin] == Double.POSITIVE_INFINITY) {
+            return new ResultadoRuta(new Lista<>(), 0, false);
+        }
+
+        Pila<String> pilaRuta = new Pila<>();
+        int actual = fin;
+        while (actual != -1) {
+            pilaRuta.apilar(vertices.obtener(actual).getNombre());
+            actual = predecesor[actual];
+        }
+
+        Lista<String> ruta = new Lista<>();
+        while (!pilaRuta.estaVacia()) {
+            ruta.agregar(pilaRuta.desapilar());
+        }
+
+        return new ResultadoRuta(ruta, dist[fin], true);
     }
 
     // ----------------------------------------------------------------
