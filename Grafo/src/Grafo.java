@@ -394,8 +394,27 @@ public class Grafo {
      * @return una Lista con los nombres de los vértices en el orden en que fueron visitados.
      */
     public Lista<String> recorridoDFS(String origen) {
-        // TODO: completar este método
-        return new Lista<>();
+        if (indiceDe(origen) == -1) {
+            return new Lista<String>();
+        }
+        Lista<String> resultado = new Lista<String>();
+        boolean[] marcados = new boolean[vertices.tamano()];
+        Pila<Integer> miPila = new Pila<Integer>();
+        marcados[indiceDe(origen)] = true;
+        miPila.apilar(indiceDe(origen));
+
+
+        while (!miPila.estaVacia()){
+            int index = miPila.desapilar();
+            resultado.agregar(vertices.obtener(index).getNombre());
+            for(int i =0;i<vertices.tamano();i++){
+                if(distancias[index][i] != SIN_CONEXION && marcados[i] == false){
+                    marcados[i]=true;
+                    miPila.apilar(i);
+                }
+            }
+        }
+        return resultado;
     }
 
     // ----------------------------------------------------------------
